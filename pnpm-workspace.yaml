@@ -3,4 +3,7 @@ packages:
   - packages/*
   - services/*
 
+allowBuilds:
+  simple-git-hooks: false
+
 saveExact: true
