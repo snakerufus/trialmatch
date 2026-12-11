@@ -15,3 +15,6 @@ coverage/
 # logs and OS files
 *.log
 .DS_Store
+
+# LLM
+.claude/settings.local.json
