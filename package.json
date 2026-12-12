@@ -12,6 +12,8 @@
     "pre-commit": "gitleaks git --pre-commit --staged --redact --verbose"
   },
   "devDependencies": {
-    "simple-git-hooks": "2.14.0"
+    "simple-git-hooks": "2.14.0",
+    "typescript": "6.0.3",
+    "vitest": "4.1.12"
   }
 }
