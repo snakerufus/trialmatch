@@ -9,14 +9,17 @@
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
     "start": "nest build && node --env-file-if-exists=../../.env dist/main.js",
-    "start:dev": "nest start --watch --env-file ../../.env"
+    "start:dev": "nest start --watch --env-file ../../.env",
+    "migrate": "nest build && node --env-file-if-exists=../../.env dist/db/migrate.js"
   },
   "dependencies": {
     "@nestjs/common": "12.7.6",
     "@nestjs/core": "12.7.6",
     "@nestjs/platform-node": "12.7.6",
     "@trialmatch/result": "workspace:*",
+    "kysely": "0.29.10",
     "nestjs-pino": "5.3.2",
+    "pg": "8.23.1",
     "pino": "10.4.0",
     "pino-http": "11.0.0",
     "pino-roll": "4.0.0",
@@ -28,6 +31,7 @@
     "@nestjs/cli": "12.1.0",
     "@nestjs/schematics": "12.1.0",
     "@nestjs/testing": "12.7.6",
-    "@types/node": "24.19.5"
+    "@types/node": "24.19.5",
+    "@types/pg": "8.23.1"
   }
 }

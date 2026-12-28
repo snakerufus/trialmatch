@@ -3,7 +3,7 @@ import { type Config, type ConfigError, parseConfig } from "./core/parse-config.
 
 export const CONFIG = Symbol("CONFIG");
 
-function loadConfig(): Config {
+export function loadConfig(): Config {
   const result = parseConfig(process.env);
   if (!result.ok) {
     console.error(formatError(result.error));
