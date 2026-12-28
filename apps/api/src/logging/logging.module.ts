@@ -2,6 +2,7 @@ import { randomUUID } from "node:crypto";
 import type { IncomingMessage, ServerResponse } from "node:http";
 import { Module } from "@nestjs/common";
 import { LoggerModule, type Params } from "nestjs-pino";
+import type { Logger } from "pino";
 import { CONFIG } from "../config/config.module.js";
 import type { Config } from "../config/core/parse-config.js";
 import { buildLogTransport } from "./core/log-transport.js";
@@ -18,9 +19,15 @@ function toLoggerParams(config: Config): Params {
       redact: REDACT_PATHS,
       quietReqLogger: true,
       genReqId: assignRequestId,
+      mixin: addLevelName,
       ...(transport && { transport }),
     },
   };
+}
+
+// An extra field, because pino refuses to rename "level" itself when it writes to several targets.
+function addLevelName(_fields: object, level: number, logger: Logger) {
+  return { levelName: logger.levels.labels[level] };
 }
 
 function assignRequestId(req: IncomingMessage, res: ServerResponse): string {
