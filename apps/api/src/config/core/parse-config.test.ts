@@ -14,6 +14,7 @@ const defaults = {
   nodeEnv: "development",
   port: 3000,
   logLevel: "info",
+  logFile: null,
   databaseUrl: "postgresql://app:example@localhost:5432/trials",
 };
 
@@ -22,7 +23,14 @@ describe("parseConfig on valid variables", () => {
     { name: "applies the defaults", env: {}, expected: defaults },
     {
       name: "applies the defaults to empty strings",
-      env: { NODE_ENV: "", PORT: "", LOG_LEVEL: "" },
+      env: {
+        NODE_ENV: "",
+        PORT: "",
+        LOG_LEVEL: "",
+        LOG_FILE: "",
+        LOG_FILE_MAX_SIZE_MB: "",
+        LOG_FILE_MAX_FILES: "",
+      },
       expected: defaults,
     },
     {
@@ -35,6 +43,21 @@ describe("parseConfig on valid variables", () => {
       name: "accepts the highest port",
       env: { PORT: "65535" },
       expected: { ...defaults, port: 65535 },
+    },
+    {
+      name: "applies the default limits to a log file",
+      env: { LOG_FILE: "logs/app.log" },
+      expected: { ...defaults, logFile: { path: "logs/app.log", maxSizeMb: 10, maxFiles: 7 } },
+    },
+    {
+      name: "reads the limits of a log file",
+      env: { LOG_FILE: "logs/app.log", LOG_FILE_MAX_SIZE_MB: "1", LOG_FILE_MAX_FILES: "30" },
+      expected: { ...defaults, logFile: { path: "logs/app.log", maxSizeMb: 1, maxFiles: 30 } },
+    },
+    {
+      name: "ignores the limits without a log file",
+      env: { LOG_FILE_MAX_SIZE_MB: "1", LOG_FILE_MAX_FILES: "30" },
+      expected: defaults,
     },
     {
       name: "encodes user, password and db in the URL",
@@ -79,6 +102,10 @@ describe("parseConfig on invalid variables", () => {
     ...["0", "65536", "-1", "abc", "0x10", "1e3", "3000.0", " 3000 "].flatMap((value) => [
       { variable: "PORT", value },
       { variable: "POSTGRES_PORT", value },
+    ]),
+    ...["0", "-1", "1.5", "abc"].flatMap((value) => [
+      { variable: "LOG_FILE_MAX_SIZE_MB", value },
+      { variable: "LOG_FILE_MAX_FILES", value },
     ]),
     ...["db/x", "a@b", "db:1", "db?x", "db#x", "my db"].map((value) => ({
       variable: "POSTGRES_HOST",

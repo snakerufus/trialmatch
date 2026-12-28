@@ -7,6 +7,8 @@ const port = z
   .transform(Number)
   .pipe(z.number().int().min(1).max(65535));
 
+const positiveInteger = z.string().regex(/^\d+$/).transform(Number).pipe(z.number().int().min(1));
+
 // The host is not encoded in the URL, so characters that would change its meaning are refused.
 const host = z.string().regex(/^[^/@:?#\s]+$/);
 
@@ -16,6 +18,9 @@ const envSchema = z.object({
   LOG_LEVEL: z
     .enum(["fatal", "error", "warn", "info", "debug", "trace", "silent"])
     .default("info"),
+  LOG_FILE: z.string().optional(),
+  LOG_FILE_MAX_SIZE_MB: positiveInteger.default(10),
+  LOG_FILE_MAX_FILES: positiveInteger.default(7),
   POSTGRES_HOST: host,
   POSTGRES_PORT: port,
   POSTGRES_USER: z.string(),
@@ -25,10 +30,13 @@ const envSchema = z.object({
 
 type Env = z.infer<typeof envSchema>;
 
+export type LogFile = Readonly<{ path: string; maxSizeMb: number; maxFiles: number }>;
+
 export type Config = Readonly<{
   nodeEnv: Env["NODE_ENV"];
   port: number;
   logLevel: Env["LOG_LEVEL"];
+  logFile: LogFile | null;
   databaseUrl: string;
 }>;
 
@@ -63,7 +71,17 @@ function toConfig(env: Env): Config {
     nodeEnv: env.NODE_ENV,
     port: env.PORT,
     logLevel: env.LOG_LEVEL,
+    logFile: toLogFile(env),
     databaseUrl: buildDatabaseUrl(env),
+  });
+}
+
+function toLogFile(env: Env): LogFile | null {
+  if (env.LOG_FILE === undefined) return null;
+  return Object.freeze({
+    path: env.LOG_FILE,
+    maxSizeMb: env.LOG_FILE_MAX_SIZE_MB,
+    maxFiles: env.LOG_FILE_MAX_FILES,
   });
 }
 
