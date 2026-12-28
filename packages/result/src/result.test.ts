@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { andThen, err, map, mapErr, ok, type Result } from "./result.js";
+import { andThen, err, fromPromise, map, mapErr, ok, type Result } from "./result.js";
 
 const double = (n: number): number => n * 2;
 const shout = (s: string): string => s.toUpperCase();
@@ -39,5 +39,20 @@ describe("andThen", () => {
     { name: "short-circuits on err", input: err("boom"), expected: err("boom") },
   ])("$name", ({ input, expected }) => {
     expect(andThen(input, half)).toEqual(expected);
+  });
+});
+
+describe("fromPromise", () => {
+  const messageOf = (cause: unknown): string => (cause instanceof Error ? cause.message : "unknown");
+
+  it.each<{ name: string; input: () => Promise<number>; expected: Result<number, string> }>([
+    { name: "turns a resolved promise into ok", input: () => Promise.resolve(1), expected: ok(1) },
+    {
+      name: "turns a rejected promise into a mapped err",
+      input: () => Promise.reject(new Error("boom")),
+      expected: err("boom"),
+    },
+  ])("$name", async ({ input, expected }) => {
+    expect(await fromPromise(input(), messageOf)).toEqual(expected);
   });
 });

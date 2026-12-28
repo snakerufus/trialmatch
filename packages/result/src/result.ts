@@ -24,3 +24,13 @@ export function andThen<T, U, E, F>(
 ): Result<U, E | F> {
   return result.ok ? fn(result.value) : result;
 }
+
+export function fromPromise<T, E>(
+  promise: Promise<T>,
+  mapError: (cause: unknown) => E,
+): Promise<Result<T, E>> {
+  return promise.then(
+    (value) => ok(value),
+    (cause: unknown) => err(mapError(cause)),
+  );
+}
