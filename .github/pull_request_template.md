@@ -1,0 +1,6 @@
+- [ ] Core code stays pure; effects live in the shell
+- [ ] The tests fail without this change
+- [ ] Errors are typed and handled at the boundary
+- [ ] No secrets, real patient data or live model calls in tests
+- [ ] New dependencies are justified; significant decisions have an ADR
+- [ ] The README and docs are up to date

@@ -4,6 +4,10 @@ packages:
   - services/*
 
 allowBuilds:
+  # Optional native code of @testcontainers/postgresql: not needed.
+  cpu-features: false
+  protobufjs: false
+  ssh2: false
   simple-git-hooks: false
 
 saveExact: true

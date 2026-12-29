@@ -32,6 +32,7 @@
     "@nestjs/cli": "12.1.0",
     "@nestjs/schematics": "12.1.0",
     "@nestjs/testing": "12.7.6",
+    "@testcontainers/postgresql": "12.2.4",
     "@types/node": "24.19.5",
     "@types/pg": "8.23.1"
   }

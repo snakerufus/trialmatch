@@ -1,11 +1,7 @@
 import { err, ok, type Result } from "@trialmatch/result";
 import { z } from "zod";
 
-const port = z
-  .string()
-  .regex(/^\d+$/)
-  .transform(Number)
-  .pipe(z.number().int().min(1).max(65535));
+const port = z.string().regex(/^\d+$/).transform(Number).pipe(z.number().int().min(1).max(65535));
 
 const positiveInteger = z.string().regex(/^\d+$/).transform(Number).pipe(z.number().int().min(1));
 
@@ -15,9 +11,7 @@ const host = z.string().regex(/^[^/@:?#\s]+$/);
 const envSchema = z.object({
   NODE_ENV: z.enum(["development", "test", "production"]).default("development"),
   PORT: port.default(3000),
-  LOG_LEVEL: z
-    .enum(["fatal", "error", "warn", "info", "debug", "trace", "silent"])
-    .default("info"),
+  LOG_LEVEL: z.enum(["fatal", "error", "warn", "info", "debug", "trace", "silent"]).default("info"),
   LOG_FILE: z.string().optional(),
   LOG_FILE_MAX_SIZE_MB: positiveInteger.default(10),
   LOG_FILE_MAX_FILES: positiveInteger.default(7),
