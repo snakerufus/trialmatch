@@ -78,8 +78,16 @@ describe("parseConfig on valid variables", () => {
 });
 
 describe("parseConfig on missing variables", () => {
-  it("reports every required variable", () => {
-    expect(parseConfig({})).toEqual(err({ missing: Object.keys(required), invalid: [] }));
+  it.each([
+    { variable: "POSTGRES_HOST" },
+    { variable: "POSTGRES_PORT" },
+    { variable: "POSTGRES_USER" },
+    { variable: "POSTGRES_PASSWORD" },
+    { variable: "POSTGRES_DB" },
+  ])("reports $variable as missing", ({ variable }) => {
+    expect(parseConfig({ ...required, [variable]: undefined })).toEqual(
+      err({ missing: [variable], invalid: [] }),
+    );
   });
 
   it("counts an empty string as missing", () => {
