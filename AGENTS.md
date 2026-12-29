@@ -37,13 +37,16 @@ Unit tests sit next to the code they test (`result.test.ts` beside `result.ts`);
 6. **How the LLM works.** Plan first; smallest change that satisfies the spec; no abstraction the spec does not name; stop and ask when the spec is ambiguous. Never guess developer and project needs. Act when every detail is clear.
 
 ## COMMANDS
-1. pnpm test    Unit test, fast, no docker required
+1. pnpm test    Unit tests of every package, fast, no Docker required
 2. pnpm test:int            Integration tests, Docker required
-3. pnpm lint        Apply Lint rules, including the /core import rule
-4. pnpm typecheck       Types check, no emit
-5. pnpm build       Build the app
+3. pnpm lint        Lint rules, including the core/ import rule; warnings fail
+4. pnpm typecheck       Type check, no emit
+5. pnpm build       Build the app and packages/result
+6. pnpm --filter @trialmatch/api start      Build and start the API, .env required
+7. pnpm --filter @trialmatch/api start:dev      Start the API and reload on change, .env required
+8. pnpm --filter @trialmatch/api migrate        Build and apply the migrations, .env and Postgres required
 
-Some scripts do not exist yet: if one is missing, say so; do not create it unless the task asks.
+If a script is missing, say so; do not create it unless the task asks.
 
 ## RULES FOR THE AGENT
 plan first; smallest change; do not add dependencies, abstractions or files the task does not name; ask when ambiguous; never read or print .env; never run live model calls in tests.
