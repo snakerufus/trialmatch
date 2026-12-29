@@ -23,6 +23,7 @@ jobs:
           cache: pnpm
       # Also builds packages/result, which lint and typecheck need.
       - run: pnpm install --frozen-lockfile
+      - run: pnpm format:check
       - run: pnpm lint
       - run: pnpm typecheck
       - run: pnpm test

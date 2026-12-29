@@ -11,12 +11,15 @@
     "typecheck": "pnpm -r run typecheck",
     "build": "pnpm -r run build",
     "lint": "oxlint --deny-warnings",
+    "format": "oxfmt",
+    "format:check": "oxfmt --check",
     "prepare": "simple-git-hooks"
   },
   "simple-git-hooks": {
     "pre-commit": "gitleaks git --pre-commit --staged --redact --verbose"
   },
   "devDependencies": {
+    "oxfmt": "0.85.0",
     "oxlint": "1.100.0",
     "oxlint-tsgolint": "7.1.2000",
     "simple-git-hooks": "2.14.0",

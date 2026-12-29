@@ -45,11 +45,13 @@ Unit tests sit next to the code they test (`result.test.ts` beside `result.ts`);
 6. pnpm --filter @trialmatch/api start      Build and start the API, .env required
 7. pnpm --filter @trialmatch/api start:dev      Start the API and reload on change, .env required
 8. pnpm --filter @trialmatch/api migrate        Build and apply the migrations, .env and Postgres required
+9. pnpm format      Format every file in place, Markdown excluded
+10. pnpm format:check       Check the format without writing, as CI does
 
 If a script is missing, say so; do not create it unless the task asks.
 
 ## RULES FOR THE AGENT
-plan first; smallest change; do not add dependencies, abstractions or files the task does not name; ask when ambiguous; never read or print .env; never run live model calls in tests.
+plan first; smallest change; do not add dependencies, abstractions or files the task does not name; ask when ambiguous; never read or print .env; never run live model calls in tests; run pnpm format before you finish.
 
 ## STYLE
 1. Stay simple

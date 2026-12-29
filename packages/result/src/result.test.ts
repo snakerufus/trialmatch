@@ -43,7 +43,8 @@ describe("andThen", () => {
 });
 
 describe("fromPromise", () => {
-  const messageOf = (cause: unknown): string => (cause instanceof Error ? cause.message : "unknown");
+  const messageOf = (cause: unknown): string =>
+    cause instanceof Error ? cause.message : "unknown";
 
   it.each<{ name: string; input: () => Promise<number>; expected: Result<number, string> }>([
     { name: "turns a resolved promise into ok", input: () => Promise.resolve(1), expected: ok(1) },
