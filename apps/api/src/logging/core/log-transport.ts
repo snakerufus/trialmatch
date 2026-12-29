@@ -1,7 +1,9 @@
 import type { TransportMultiOptions } from "pino";
-import type { Config } from "../../config/core/parse-config.js";
 
-type LogTransportConfig = Pick<Config, "logLevel" | "logFile">;
+type LogTransportConfig = Readonly<{
+  logLevel: string;
+  logFile: Readonly<{ path: string; maxSizeMb: number; maxFiles: number }> | null;
+}>;
 
 /** Without a log file there is no transport: pino writes to stdout from the main thread. */
 export function buildLogTransport({

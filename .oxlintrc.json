@@ -1,0 +1,46 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "options": {
+    "typeAware": true
+  },
+  "categories": {
+    "correctness": "error"
+  },
+  "rules": {
+    "unicorn/prefer-node-protocol": "error"
+  },
+  "ignorePatterns": ["**/dist/**"],
+  "overrides": [
+    {
+      "files": ["**/core/**/*.ts"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "paths": [
+              { "name": "pg", "message": "core must stay pure" },
+              { "name": "kysely", "message": "core must stay pure" },
+              { "name": "ioredis", "message": "core must stay pure" },
+              { "name": "ai", "message": "core must stay pure" }
+            ],
+            "patterns": [
+              {
+                "group": [
+                  "../**",
+                  "@nestjs/**",
+                  "@ai-sdk/**",
+                  "kysely/**",
+                  "ai/**",
+                  "node:*",
+                  "node:*/**",
+                  "!node:crypto"
+                ],
+                "message": "core must stay pure"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

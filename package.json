@@ -6,12 +6,19 @@
     "node": ">=24"
   },
   "scripts": {
+    "test": "pnpm -r run test",
+    "test:int": "pnpm -r run test:int",
+    "typecheck": "pnpm -r run typecheck",
+    "build": "pnpm -r run build",
+    "lint": "oxlint --deny-warnings",
     "prepare": "simple-git-hooks"
   },
   "simple-git-hooks": {
     "pre-commit": "gitleaks git --pre-commit --staged --redact --verbose"
   },
   "devDependencies": {
+    "oxlint": "1.100.0",
+    "oxlint-tsgolint": "7.1.2000",
     "simple-git-hooks": "2.14.0",
     "typescript": "6.0.3",
     "vitest": "4.1.12"
