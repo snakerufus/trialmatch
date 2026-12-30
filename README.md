@@ -36,7 +36,7 @@ You need Node 24 or later, pnpm 12 and Docker.
 
    Use another port if 5432 is taken, and avoid `$` in the password: Docker Compose expands it. Postgres reads the user, password and database name only when it first creates its volume.
 
-   `ANTHROPIC_API_KEY` and `OPENAI_API_KEY` are optional. The API does not use them: only the [first-contact lab](labs/first-contact/README.md) does, and its live calls cost money.
+   `ANTHROPIC_API_KEY` and `OPENAI_API_KEY` are optional. The API does not use them: the [first-contact lab](labs/first-contact/README.md) and the `extract:fixtures` script do, and their live calls cost money. [Gateway measurements](docs/gateway-measurements.md) has the results of the script.
 
 3. Start Postgres and create the tables:
 

@@ -1,12 +1,12 @@
 # Testing
 
-There are three kinds of test. The third exists only in `labs/first-contact` today, the only code that calls a model.
+There are three kinds of test. The third covers the code that calls a model, in `packages/llm-gateway` and `labs/first-contact`.
 
 | Kind | What it checks | Where it lives | How to run it |
 | --- | --- | --- | --- |
 | Unit | Pure functions: the `core/` folders and the pure packages | Beside the code: `result.test.ts` next to `result.ts` | `pnpm test` |
 | Integration | The shell: HTTP, database, wiring | `apps/api/test/*.int.test.ts` | `pnpm test:int` |
-| Saved answer | Code that calls a model, against saved answers | Beside the code: `labs/first-contact/providers/*.test.ts` | `pnpm test` |
+| Saved answer | Code that calls a model, against saved answers | Beside the code: `providers.test.ts` and `generate-structured.test.ts` in `packages/llm-gateway/src`, and `labs/first-contact/providers/*.test.ts` | `pnpm test` |
 
 ## Unit tests
 
@@ -20,9 +20,14 @@ A test that starts a container or a server stops it in `afterAll`, which runs ev
 
 ## Saved-answer tests
 
-They replace `fetch` with a saved answer, so they need no API key, no network and no Docker, and they give the same result every time. They check our own code: the request it sends, and how it reads the answer, including an error in the middle of the stream.
+No real model answers in these tests, so they need no API key, no network and no Docker, and they give the same result every time. There are two kinds:
 
-The saved answers are based on the examples in each provider's documentation, not recorded from live calls. They do not show whether a provider has changed its format, or whether a model answers well. Answers recorded from live calls are planned.
+- **`fetch` is replaced with a saved answer.** `packages/llm-gateway/src/providers.test.ts` and the tests of `labs/first-contact/providers` do this. They check the request that is sent and how the answer is read. In the lab this includes an error in the middle of the stream.
+- **The model is replaced with the mock model of the AI SDK**, `MockLanguageModelV4`. `packages/llm-gateway/src/generate-structured.test.ts` does this. It checks what our code does with an answer: accept it, ask once for a repair, or return an error. A mock of the SDK is not a mock of our own code.
+
+The saved answers of the lab are based on the examples in each provider's documentation, those of the gateway are short and written for the test. None is recorded from live calls. They do not show whether a provider has changed its format, or whether a model answers well. Answers recorded from live calls are planned.
+
+The `extract:fixtures` script of `apps/api` is not a test. It calls real models, is run by hand, and its results are in [gateway-measurements.md](gateway-measurements.md).
 
 ## Rules
 
