@@ -28,3 +28,13 @@ export function normaliseUsage(sdkUsage: SdkUsage): Usage {
     reasoningTokens: outputTokenDetails.reasoningTokens ?? 0,
   };
 }
+
+export function addUsage(first: Usage, second: Usage): Usage {
+  return {
+    inputTokens: first.inputTokens + second.inputTokens,
+    outputTokens: first.outputTokens + second.outputTokens,
+    cacheReadTokens: first.cacheReadTokens + second.cacheReadTokens,
+    cacheWriteTokens: first.cacheWriteTokens + second.cacheWriteTokens,
+    reasoningTokens: first.reasoningTokens + second.reasoningTokens,
+  };
+}

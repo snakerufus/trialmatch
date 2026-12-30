@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { normaliseUsage } from "./usage.js";
+import { addUsage, normaliseUsage } from "./usage.js";
 
 describe("normaliseUsage", () => {
   it("reads every field from its place in the SDK usage", () => {
@@ -31,6 +31,32 @@ describe("normaliseUsage", () => {
       cacheReadTokens: 0,
       cacheWriteTokens: 0,
       reasoningTokens: 0,
+    });
+  });
+});
+
+describe("addUsage", () => {
+  it("sums every field", () => {
+    const first = {
+      inputTokens: 100,
+      outputTokens: 50,
+      cacheReadTokens: 60,
+      cacheWriteTokens: 30,
+      reasoningTokens: 20,
+    };
+    const second = {
+      inputTokens: 1,
+      outputTokens: 2,
+      cacheReadTokens: 3,
+      cacheWriteTokens: 4,
+      reasoningTokens: 5,
+    };
+    expect(addUsage(first, second)).toEqual({
+      inputTokens: 101,
+      outputTokens: 52,
+      cacheReadTokens: 63,
+      cacheWriteTokens: 34,
+      reasoningTokens: 25,
     });
   });
 });
