@@ -32,7 +32,8 @@ Files in core/ folders import nothing that does I/O (database, network, files, N
 2. **No superstructure.** Never abstract classes, never use base services to generalize behaviour. Never use unnecessary patterns like builders or factory. No new dependency without a line in the PR saying why. Always ask if a new library is to be added to the project.
 3. **Clean Code.** Names say what, comments say why. Functions short and doing one thing, at most three parameters before an options object. Files organised by feature, not by layer. Code is always human readable.
 4. **Deep modules.** A small public API over real functionality (Ousterhout). A package exports what a consumer needs and nothing else.
-5. **Tests.** The core has pure unit tests. The shell has integration tests on real Postgres and Redis through Testcontainers. Never mock your own code. CI makes no live model calls: it uses recorded fixtures.
+5. **Tests.** The core has pure unit tests. The shell has integration tests on real Postgres and Redis through Testcontainers. Never mock your own code. CI makes no live model calls: it uses saved answers.
+A test that starts a container or a server stops it in afterAll, even when the test fails.
 Unit tests sit next to the code they test (`result.test.ts` beside `result.ts`); integration tests are `*.int.test.ts`.
 6. **How the LLM works.** Plan first; smallest change that satisfies the spec; no abstraction the spec does not name; stop and ask when the spec is ambiguous. Never guess developer and project needs. Act when every detail is clear.
 
