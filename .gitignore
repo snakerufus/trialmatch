@@ -19,3 +19,6 @@ logs/
 
 # LLM
 .claude/settings.local.json
+
+# lab results
+labs/*/results/
