@@ -22,3 +22,6 @@ logs/
 
 # lab results
 labs/*/results/
+
+# eval results
+evals/results/

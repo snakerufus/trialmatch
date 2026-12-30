@@ -11,7 +11,8 @@
     "typecheck": "tsc --noEmit",
     "start": "nest build && node --env-file-if-exists=../../.env dist/main.js",
     "start:dev": "nest start --watch --env-file ../../.env",
-    "migrate": "nest build && node --env-file-if-exists=../../.env dist/db/migrate.js"
+    "migrate": "nest build && node --env-file-if-exists=../../.env dist/db/migrate.js",
+    "extract:fixtures": "nest build && node --env-file-if-exists=../../.env dist/studies/extract-fixtures.js"
   },
   "dependencies": {
     "@nestjs/common": "12.7.6",
