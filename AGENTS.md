@@ -42,7 +42,7 @@ Unit tests sit next to the code they test (`result.test.ts` beside `result.ts`);
 2. pnpm test:int            Integration tests, Docker required
 3. pnpm lint        Lint rules, including the core/ import rule; warnings fail
 4. pnpm typecheck       Type check, no emit
-5. pnpm build       Build the app and packages/result
+5. pnpm build       Build the app and all the packages
 6. pnpm --filter @trialmatch/api start      Build and start the API, .env required
 7. pnpm --filter @trialmatch/api start:dev      Start the API and reload on change, .env required
 8. pnpm --filter @trialmatch/api migrate        Build and apply the migrations, .env and Postgres required

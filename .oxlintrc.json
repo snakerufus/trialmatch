@@ -21,7 +21,12 @@
               { "name": "pg", "message": "core must stay pure" },
               { "name": "kysely", "message": "core must stay pure" },
               { "name": "ioredis", "message": "core must stay pure" },
-              { "name": "ai", "message": "core must stay pure" }
+              { "name": "ai", "message": "core must stay pure" },
+              {
+                "name": "@trialmatch/llm-gateway",
+                "message": "core must stay pure",
+                "allowTypeImports": true
+              }
             ],
             "patterns": [
               {

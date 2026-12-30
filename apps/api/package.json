@@ -17,6 +17,7 @@
     "@nestjs/common": "12.7.6",
     "@nestjs/core": "12.7.6",
     "@nestjs/platform-node": "12.7.6",
+    "@trialmatch/llm-gateway": "workspace:*",
     "@trialmatch/result": "workspace:*",
     "kysely": "0.29.10",
     "nestjs-pino": "5.3.2",
