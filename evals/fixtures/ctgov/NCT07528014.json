@@ -1,0 +1,28 @@
+{
+  "protocolSection": {
+    "identificationModule": {
+      "nctId": "NCT07528014",
+      "briefTitle": "ATLAS-1: Advanced Trial for Longitudinal Assessment in Salma 1"
+    },
+    "statusModule": {
+      "overallStatus": "RECRUITING",
+      "lastUpdatePostDateStruct": {
+        "date": "2026-12-17"
+      }
+    },
+    "conditionsModule": {
+      "conditions": [
+        "Depressed Mood"
+      ]
+    },
+    "eligibilityModule": {
+      "eligibilityCriteria": "Inclusion Criteria:\n\n* Adults (≥18 years) of any gender identity presenting for care with a depressed mood.\n* Prescribed treatment with esketamine, conventional TMS, or SAINT as part of standard clinical care.\n* Able to provide informed consent and comply with all study requirements.\n\nExclusion Criteria:\n\n* Any condition deemed by the investigator to preclude safe participation in study assessments.",
+      "sex": "ALL",
+      "minimumAge": "18 Years",
+      "stdAges": [
+        "ADULT",
+        "OLDER_ADULT"
+      ]
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "protocolSection": {
+    "identificationModule": {
+      "nctId": "NCT07620691",
+      "briefTitle": "N95 Masks for Lung Health While Golfing During Wildfire Season"
+    },
+    "statusModule": {
+      "overallStatus": "RECRUITING",
+      "lastUpdatePostDateStruct": {
+        "date": "2026-06-02"
+      }
+    },
+    "conditionsModule": {
+      "conditions": [
+        "Bronchial Asthma"
+      ]
+    },
+    "eligibilityModule": {
+      "eligibilityCriteria": "Inclusion Criteria:\n\n* Golf on a regular basis (two or more times per week)\n\nExclusion Criteria:\n\n* Smoker",
+      "sex": "ALL",
+      "minimumAge": "18 Years",
+      "stdAges": [
+        "ADULT",
+        "OLDER_ADULT"
+      ]
+    }
+  }
+}

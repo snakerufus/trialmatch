@@ -1,0 +1,28 @@
+{
+  "protocolSection": {
+    "identificationModule": {
+      "nctId": "NCT07632352",
+      "briefTitle": "Evaluation of Clinical Effect of Acupuncture on Acute Exacerbation of Bronchial Asthma"
+    },
+    "statusModule": {
+      "overallStatus": "RECRUITING",
+      "lastUpdatePostDateStruct": {
+        "date": "2026-06-08"
+      }
+    },
+    "conditionsModule": {
+      "conditions": [
+        "Bronchial Asthma"
+      ]
+    },
+    "eligibilityModule": {
+      "eligibilityCriteria": "Inclusion Criteria:\n\n1. Patients meeting the Western medicine diagnostic criteria for acute exacerbation of bronchial asthma\n2. Aged ≥ 18 years old\n3. Voluntarily receive treatment and sign the informed consent form\n\nExclusion Criteria:\n\n1. Those who fail to meet the inclusion criteria\n2. Patients suffering from other severe systemic diseases such as diseases of the circulatory system, hematological system and nervous system\n3. Pregnant or lactating women\n4. Subjects enrolled but not treated per the study protocol\n5. Patients who have participated in other clinical trials of medicinal products within 3 months\n6. Other circumstances deemed ineligible for enrollment by researchers",
+      "sex": "ALL",
+      "minimumAge": "18 Years",
+      "stdAges": [
+        "ADULT",
+        "OLDER_ADULT"
+      ]
+    }
+  }
+}

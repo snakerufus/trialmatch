@@ -1,0 +1,28 @@
+{
+  "protocolSection": {
+    "identificationModule": {
+      "nctId": "NCT07606859",
+      "briefTitle": "Mitigation of Health Effects in Older Adults With Hypertension by Reducing Exposure to Heat and Air Pollution"
+    },
+    "statusModule": {
+      "overallStatus": "RECRUITING",
+      "lastUpdatePostDateStruct": {
+        "date": "2026-06-05"
+      }
+    },
+    "conditionsModule": {
+      "conditions": [
+        "Hypertension Arterial",
+        "65 Years Older"
+      ]
+    },
+    "eligibilityModule": {
+      "eligibilityCriteria": "Inclusion Criteria:\n\n* Aged ≥65 years\n* Living in Barcelona (Spain) or Nicosia (Cyprus) metropolitan areas\n* Have a physician's diagnosis of arterial hypertension\n* Receive daily anti-hypertensive medication\n* Clinically stable\n\nExclusion Criteria:\n\n* Currently smoking\n* Presence of any smoking residents in the household\n* Not residing at the household for at least 5 days a week\n* Planning to move from the current home within the next two months\n* No access to Wi-Fi or 4G/5G mobile phone\n* Severe chronic conditions (congestive heart failure, ischemic heart disease, significant valvular heart disease, diabetes mellitus type 2 (DM2), inflammatory diseases, renal failure, or active cancer)\n* Illicit drugs abuse\n* Alcohol abuse\n* Psychiatric disorders\n* Severe mental disability that interferes with answering questions or following instructions",
+      "sex": "ALL",
+      "minimumAge": "65 Years",
+      "stdAges": [
+        "OLDER_ADULT"
+      ]
+    }
+  }
+}

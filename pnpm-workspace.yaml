@@ -11,4 +11,8 @@ allowBuilds:
   ssh2: false
   simple-git-hooks: false
 
+permissions:
+  ai:
+    skills: false
+
 saveExact: true

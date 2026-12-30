@@ -1,0 +1,29 @@
+{
+  "protocolSection": {
+    "identificationModule": {
+      "nctId": "NCT06740188",
+      "briefTitle": "Trazodone on NREM Sleep Stage Ⅲ in Depressed Insomniac Co-morbid Patients"
+    },
+    "statusModule": {
+      "overallStatus": "RECRUITING",
+      "lastUpdatePostDateStruct": {
+        "date": "2025-02-19"
+      }
+    },
+    "conditionsModule": {
+      "conditions": [
+        "Depressed Insomniac Co-morbid Patients"
+      ]
+    },
+    "eligibilityModule": {
+      "eligibilityCriteria": "Inclusion Criteria:\n\n* Outpatient or inpatient patients;\n* 18 years old ≤ 65 years old;\n* Simultaneously meet the diagnostic criteria for depression and non organic insomnia in the fifth edition of the Diagnostic and Statistical Manual of Mental Disorders (DSM-5) in the United States;\n* 17 items of Hamilton Depression Rating Scale (HAMD-17) with a total score of ≥ 17 points;\n* Pittsburgh Sleep Quality Index (PSQI) ≥ 16 points;\n* Never used related antidepressants and sedative hypnotic drugs;\n* Has a certain level of visual and auditory resolution, and no comprehension barriers;\n* Capable of independently completing scale measurements;\n* Education level above primary school;\n* Obtain written informed consent from the patient, and obtain written informed consent from the legal guardian if the patient is incapacitated during the onset of the illness.\n\nExclusion Criteria:\n\n* Patients with comorbidities such as schizophrenia, schizophrenia, bipolar disorder, mental retardation, pervasive developmental disorder, delirium, dementia, cognitive impairment, alcohol dependence, etc\n* Suffering from serious organic diseases, such as diabetes, thyroid disease, hypertension, cardiovascular disease, craniocerebral trauma, cerebral ischemia or hemorrhage;\n* Patients with narrow angle glaucoma;\n* History of epilepsy and febrile seizures;\n* Individuals with a history of drug use;\n* Positive for syphilis specific antibody and AIDS antibody;\n* According to risk assessment, there are currently serious suicide attempts or individuals who are overly agitated Pregnant or lactating women, or those planning to conceive in the near future;\n* Laboratory tests indicate the presence of liver and kidney function impairment in individuals;\n* There are other individuals who meet the relevant contraindications for antidepressants.",
+      "sex": "ALL",
+      "minimumAge": "18 Years",
+      "maximumAge": "65 Years",
+      "stdAges": [
+        "ADULT",
+        "OLDER_ADULT"
+      ]
+    }
+  }
+}

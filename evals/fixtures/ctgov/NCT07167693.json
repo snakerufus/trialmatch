@@ -1,0 +1,31 @@
+{
+  "protocolSection": {
+    "identificationModule": {
+      "nctId": "NCT07167693",
+      "briefTitle": "Phase 1 Trial of Arginine Hydrochloride for the Management of Diabetic Ketoacidosis in Type 2 Diabetes"
+    },
+    "statusModule": {
+      "overallStatus": "RECRUITING",
+      "lastUpdatePostDateStruct": {
+        "date": "2026-02-12"
+      }
+    },
+    "conditionsModule": {
+      "conditions": [
+        "Diabetes (DM)",
+        "Diabetic Ketoacidosis",
+        "Ketosis Prone Diabetes",
+        "Hyperglycaemia (Diabetic)"
+      ]
+    },
+    "eligibilityModule": {
+      "eligibilityCriteria": "Inclusion Criteria:\n\n* Age \\>17 years.\n* Unscheduled presentation to a participating emergency department with hyperglycemia (serum glucose \\>250 mg/dL) and significant ketonemia consistent with DKA, defined as laboratory serum/plasma β-hydroxybutyrate (BHB) \\>20 mg/dL (≈≥1.9 mmol/L).\n\nNote: point-of-care capillary BHB ≥1.5 mmol/L and/or breath acetone ≥0.01% may be used for screening while confirmatory labs are pending; if confirmatory BHB ≤20 mg/dL, the participant is a screen failure.\n\n* Clinical phenotype consistent with ketosis-prone type 2 diabetes (no known prior diagnosis of type 1 diabetes).\n* Able to provide written informed consent and comply with study procedures in the ED.\n\nExclusion Criteria:\n\n* Current renal replacement therapy for chronic kidney disease (hemodialysis or peritoneal dialysis).\n* Known history of type 1 diabetes mellitus or known GAD65 autoantibody positivity.\n* Diagnosed cirrhosis/advanced chronic liver disease.\n* Pregnancy (known pregnancy or positive test at screening).\n* Known allergy or hypersensitivity to arginine or its components.\n* Features of at least moderate acute alcohol intoxication at screening, per treating team.",
+      "sex": "ALL",
+      "minimumAge": "18 Years",
+      "stdAges": [
+        "ADULT",
+        "OLDER_ADULT"
+      ]
+    }
+  }
+}

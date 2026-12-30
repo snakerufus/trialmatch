@@ -1,0 +1,30 @@
+{
+  "protocolSection": {
+    "identificationModule": {
+      "nctId": "NCT07596966",
+      "briefTitle": "EFFECTS OF PROPOLIS AND ROYAL JELLY SUPPLEMENTATION ON INFLAMMATORY AND OXIDATIVE STRESS MARKERS IN PATIENTS WITH SYSTEMIC ARTERIAL HYPERTENSION"
+    },
+    "statusModule": {
+      "overallStatus": "RECRUITING",
+      "lastUpdatePostDateStruct": {
+        "date": "2026-05-19"
+      }
+    },
+    "conditionsModule": {
+      "conditions": [
+        "Systemic Arterial Hypertension",
+        "Inflammation"
+      ]
+    },
+    "eligibilityModule": {
+      "eligibilityCriteria": "Inclusion Criteria:\n\n* Diagnosis of stage 1 and 2 hypertension\n* Regular treatment for more than 6 months\n* There have been no changes in medication doses over the last three months.\n\nExclusion Criteria:\n\n* Autoimmune and infectious diseases, diabetes\n* Chronic kidney disease, liver disease, cancer and AIDS\n* Pregnant women\n* Use of catabolic drugs or antibiotics\n* Use of antioxidant vitamin supplements, prebiotics, probiotics, symbiotic\n* Habitual intake of royal jelly and propolis",
+      "sex": "ALL",
+      "minimumAge": "18 Years",
+      "maximumAge": "75 Years",
+      "stdAges": [
+        "ADULT",
+        "OLDER_ADULT"
+      ]
+    }
+  }
+}

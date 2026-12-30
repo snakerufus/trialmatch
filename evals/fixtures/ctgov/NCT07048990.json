@@ -1,0 +1,28 @@
+{
+  "protocolSection": {
+    "identificationModule": {
+      "nctId": "NCT07048990",
+      "briefTitle": "Feasibility of Empowerment Group Therapy on Ukrainian Adult Outpatients"
+    },
+    "statusModule": {
+      "overallStatus": "RECRUITING",
+      "lastUpdatePostDateStruct": {
+        "date": "2025-07-03"
+      }
+    },
+    "conditionsModule": {
+      "conditions": [
+        "Depression NOS"
+      ]
+    },
+    "eligibilityModule": {
+      "eligibilityCriteria": "Inclusion Criteria:\n\n* Civilians\n* 18 years of age or older\n* Residency in Ukraine at the onset of the full-scale war in Ukraine and at the time of the study\n* Ability to participate in in-person or online sessions\n* Ability to participate in online sessions, including communication via smartphone chat\n* Speaks Ukrainian or Russian\n* Presence of depression, anxiety, stress according to DSM-5 criteria, or psychological distress directly or indirectly caused by the war (other conditions may be included if deemed appropriate by a physician)\n* Moderate severity of symptoms on the depression, anxiety, or stress subscale of the DASS-21\n* Anyone who, upon being placed on the waiting list, recognizes a need for help and support is eligible to participate\n* Signed informed consent form\n\nExclusion Criteria:\n\n* Lack of informed consent\n* Diagnosis of schizophrenia, autism spectrum disorders, degenerative disorders, or significant cognitive impairments\n* Use of psychoactive substances and alcohol\n* Acute risk of suicide\n* Ongoing psychotherapy or psychotherapy within the past 3 months\n* Psychopharmacological treatment (at the discretion of the therapist during screening)\n* Current inpatient treatment\n* Incomplete screening questionnaires",
+      "sex": "ALL",
+      "minimumAge": "18 Years",
+      "stdAges": [
+        "ADULT",
+        "OLDER_ADULT"
+      ]
+    }
+  }
+}

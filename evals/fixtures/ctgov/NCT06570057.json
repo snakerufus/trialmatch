@@ -1,0 +1,28 @@
+{
+  "protocolSection": {
+    "identificationModule": {
+      "nctId": "NCT06570057",
+      "briefTitle": "Feasibility Trial in Urban Pakistan for Community Engagement in Preventing Type II Diabetes and Risk Factors"
+    },
+    "statusModule": {
+      "overallStatus": "RECRUITING",
+      "lastUpdatePostDateStruct": {
+        "date": "2024-08-26"
+      }
+    },
+    "conditionsModule": {
+      "conditions": [
+        "Type II Diabetes Mellitus"
+      ]
+    },
+    "eligibilityModule": {
+      "eligibilityCriteria": "Inclusion Criteria:\n\n* Individuals aged 20 years and above.\n* Participants residing in the randomized clusters of Karachi, Pakistan\n* Individuals willing to participate in the study and provide consent.\n* Both individuals with normoglycemia, intermediate hyperglycemia, and diabetes are encouraged to participate.\n* Participants who can attend the scheduled meetings and interventions as per the study protocol.\n\nExclusion Criteria:\n\n* Individuals below the age of 20 years.\n* Individuals unwilling to provide consent for participation.\n* Participants with severe health conditions that may hinder their active involvement in the study.\n* Individuals with non-compliance with research protocols",
+      "sex": "ALL",
+      "minimumAge": "20 Years",
+      "stdAges": [
+        "ADULT",
+        "OLDER_ADULT"
+      ]
+    }
+  }
+}

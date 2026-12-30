@@ -1,0 +1,29 @@
+{
+  "protocolSection": {
+    "identificationModule": {
+      "nctId": "NCT06864546",
+      "briefTitle": "A Participatory Approach to Support Glucose Tolerance Tracking in Real-Life of Patients With Type 2 Diabetes"
+    },
+    "statusModule": {
+      "overallStatus": "RECRUITING",
+      "lastUpdatePostDateStruct": {
+        "date": "2025-04-30"
+      }
+    },
+    "conditionsModule": {
+      "conditions": [
+        "Type 2 Diabetes Mellitus, Non Insulin Dependent"
+      ]
+    },
+    "eligibilityModule": {
+      "eligibilityCriteria": "Inclusion Criteria:\n\n* Non-insulin treated T2D diagnosis (not treated at all or only with metformin);\n* Physically inactive (less than 150 minutes/week of moderate physical activity);\n* Age between 40 and 70;\n* HbA1c below 8.5%.\n\nExclusion Criteria:\n\n* Diabetes diagnosis less than 3 years before the study initiation;\n* Pregnancy;\n* Symptomatic heart disease, e.g. history of myocardial infarction, coronary bypass, stenting procedure, angina, or any ischemic cerebrovascular event;\n* Use of a medication that significantly impacts glucose metabolism (oral steroids);\n* Use of a medication that significantly lowers heart rate (beta blockers, reserpine, guanethidine, methyldopa, clonidine, cimetidine, digitalis, calcium channel blockers, amiodarone, antiarrhythmic drugs, or lithium);\n* Atrial fibrillation;\n* Use of an electronic pacemaker.",
+      "sex": "ALL",
+      "minimumAge": "40 Years",
+      "maximumAge": "70 Years",
+      "stdAges": [
+        "ADULT",
+        "OLDER_ADULT"
+      ]
+    }
+  }
+}

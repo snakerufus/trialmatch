@@ -1,0 +1,28 @@
+{
+  "protocolSection": {
+    "identificationModule": {
+      "nctId": "NCT04692818",
+      "briefTitle": "3D Ultrasound Breast Imaging"
+    },
+    "statusModule": {
+      "overallStatus": "RECRUITING",
+      "lastUpdatePostDateStruct": {
+        "date": "2026-06-01"
+      }
+    },
+    "conditionsModule": {
+      "conditions": [
+        "Breast Tumor"
+      ]
+    },
+    "eligibilityModule": {
+      "eligibilityCriteria": "Inclusion Criteria:\n\n* Adult women ≥ 18 years of age.\n* solid breast lesion and ultrasound guided biopsy (either as part of their clinical care or through participation in other IRB-approved studies)\n* lesion size of 3mm or larger\n\nExclusion Criteria:\n\n* \\< 18 years of age.\n* Lacking capacity to consent\n* Pregnant or lactating\n* Receiving cancer therapy such as chemotherapy or radiation therapy",
+      "sex": "FEMALE",
+      "minimumAge": "18 Years",
+      "stdAges": [
+        "ADULT",
+        "OLDER_ADULT"
+      ]
+    }
+  }
+}

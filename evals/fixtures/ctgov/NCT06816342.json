@@ -1,0 +1,32 @@
+{
+  "protocolSection": {
+    "identificationModule": {
+      "nctId": "NCT06816342",
+      "briefTitle": "Assessment of Emergency Spacers Versus Traditional Spacers for Delivery of Aerosolized Drugs"
+    },
+    "statusModule": {
+      "overallStatus": "RECRUITING",
+      "lastUpdatePostDateStruct": {
+        "date": "2025-02-10"
+      }
+    },
+    "conditionsModule": {
+      "conditions": [
+        "Asthmatic Patients",
+        "MDI",
+        "Aerosol Generating Procedure"
+      ]
+    },
+    "eligibilityModule": {
+      "eligibilityCriteria": "Inclusion Criteria:\n\n• Mild and moderate asthmatic patients aged from 6 - 80 year old.\n\nExclusion Criteria:\n\n* Severe asthmatics or patients admitted to an intensive care unit\n* ischemic heart disease\n* recent abdominal surgery\n* inability to perform properly the pulmonary function tests\n* hepatic or renal impairment\n* hypersensitivity to salbutamol.",
+      "sex": "ALL",
+      "minimumAge": "6 Years",
+      "maximumAge": "80 Years",
+      "stdAges": [
+        "CHILD",
+        "ADULT",
+        "OLDER_ADULT"
+      ]
+    }
+  }
+}

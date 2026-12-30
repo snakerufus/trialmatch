@@ -1,0 +1,30 @@
+{
+  "protocolSection": {
+    "identificationModule": {
+      "nctId": "NCT07812870",
+      "briefTitle": "Behavioral Activation for Treatment of Depression in Autistic Adolescents With Below Average Intelligence"
+    },
+    "statusModule": {
+      "overallStatus": "RECRUITING",
+      "lastUpdatePostDateStruct": {
+        "date": "2026-09-10"
+      }
+    },
+    "conditionsModule": {
+      "conditions": [
+        "Autism",
+        "Depressed",
+        "Depressed Mood"
+      ]
+    },
+    "eligibilityModule": {
+      "eligibilityCriteria": "Inclusion Criteria\n\n* 12-17 years old\n* Autism diagnosis\n* Symptoms of depression (more specifically, Children's Depression Inventory, Second Edition parent-report and/or self-report T-score ⩾ 65)\n* IQ 60-84\n* Stable on medications for mood, anxiety, and/or behavior for 3 months\n* Participation of same parent(s) in all therapy sessions and assessment visits Exclusion Criteria\n* Participation in another psychotherapy during the study period\n* Imminent risk of harm to self and/or others\n* Bipolar disorder, a personality disorder, and/or schizophrenia or another psychotic disorder",
+      "sex": "ALL",
+      "minimumAge": "12 Years",
+      "maximumAge": "17 Years",
+      "stdAges": [
+        "CHILD"
+      ]
+    }
+  }
+}

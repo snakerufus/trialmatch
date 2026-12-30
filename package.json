@@ -13,6 +13,7 @@
     "lint": "oxlint --deny-warnings",
     "format": "oxfmt",
     "format:check": "oxfmt --check",
+    "fixtures:fetch": "node apps/api/scripts/fetch-fixtures.ts",
     "prepare": "simple-git-hooks"
   },
   "simple-git-hooks": {

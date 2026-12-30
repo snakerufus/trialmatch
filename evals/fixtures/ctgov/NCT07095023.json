@@ -1,0 +1,29 @@
+{
+  "protocolSection": {
+    "identificationModule": {
+      "nctId": "NCT07095023",
+      "briefTitle": "Neoadjuvant Oral Paclitaxel Plus Subcutaneous Pertuzumab/Trastuzumab in Patients With HER2-positive Breast Cancer"
+    },
+    "statusModule": {
+      "overallStatus": "RECRUITING",
+      "lastUpdatePostDateStruct": {
+        "date": "2026-12-28"
+      }
+    },
+    "conditionsModule": {
+      "conditions": [
+        "Breast Cancers"
+      ]
+    },
+    "eligibilityModule": {
+      "eligibilityCriteria": "Inclusion Criteria:\n\nAged 18-75 years old. Histologically confirmed HER2-positive invasive breast cancer with clinical stages T1c-4, N0-3, and M0 (excluding T1cN0M0), according to the 8th American Joint Committee on Cancer (AJCC) edition BC staging system HER2 overexpression was defined as immunohistochemistry (IHC) 3+ or 2+ with HER2 gene amplification, determined by fluorescence in situ hybridization (FISH).\n\nBaseline left ventricular ejection fraction (LVEF) of ≥50%. Eastern Cooperative Oncology Group (ECOG) Performance Status 0 or 1.\n\nThe functional level of major organs must meet the following requirements (no blood transfusion and no use of white blood cell, red blood cell and platelet-raising drugs within 2 weeks before the first dose):\n\n* Absolute neutrophil count ≥ 1,500/mcL\n* Platelets ≥ 100,000/mcL\n* Hemoglobin ≥ 9.0 g/dL\n* Total bilirubin ≤ 1.5 x upper limit of normal (ULN)\n* Alanine aminotransferase and aspartate aminotransferase (ALT/AST) ≤1.5×ULN\n* Blood urea nitrogen and serum creatinine ≤1.5×ULN\n* Creatinine clearance (Ccr) ≥50 ml/min (Cockcroft-Gault formula) Signature of informed consent\n\nExclusion Criteria:\n\n* History of invasive breast cancer. Bilateral breast cancer or inflammatory breast cancer . Prior excisional and/or incisional biopsy of the primary tumor and/or axillary lymph nodes.\n\nPrior systemic therapy for breast cancer. History of life-threatening hypersensitivity reactions or known hypersensitivity to any component of the investigational drug.\n\nParticipation in another clinical trial of a drug or medical device within 4 weeks prior to the first dose and/or receipt of investigational drug/device during the trial.\n\nMajor surgery within 28 days prior to the first dose or planned major surgery during the study period.\n\nHistory of other malignancies within the past 5 years, except for carcinoma in situ of the cervix, non-melanoma skin cancer, localized prostate cancer, or ductal carcinoma in situ.\n\nActive tuberculosis or other severe infectious diseases requiring systemic treatment, including but not limited to bacteremia, severe pneumonia, and other serious infections.\n\nHistory of immunodeficiency or autoimmune diseases, including but not limited to HIV infection (HIV antibody positive), systemic lupus erythematosus, rheumatoid arthritis, or history of organ transplantation.\n\nHistory of cardiovascular or cerebrovascular diseases, including:\n\n* Unstable angina;\n* Clinically significant arrhythmias requiring medication;\n* Myocardial infarction within the past 6 months;\n* Heart failure or second-degree or higher atrioventricular block;\n* Cerebral infarction (excluding lacunar infarction) or cerebral hemorrhage within the past 6 months.\n\nPoorly controlled hypertension (systolic blood pressure \\>160 mmHg and/or diastolic blood pressure \\>100 mmHg despite regular medication), or history of hypertensive crisis or hypertensive encephalopathy.\n\nUnsuitability for oral administration of the investigational drug, as judged by the investigator, including:\n\n* Clinically significant or uncontrolled congenital or acquired gastrointestinal diseases;\n* Diseases that may affect drug administration, gastric entry, or absorption (e.g., intestinal obstruction, Crohn's disease, ulcerative colitis).\n\nPregnant or breastfeeding women; women of childbearing potential with a positive pregnancy test at screening; or those unwilling to use effective contraception during the study and for 6 months after the last dose.",
+      "sex": "ALL",
+      "minimumAge": "18 Years",
+      "maximumAge": "75 Years",
+      "stdAges": [
+        "ADULT",
+        "OLDER_ADULT"
+      ]
+    }
+  }
+}
