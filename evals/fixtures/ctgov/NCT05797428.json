@@ -1,0 +1,29 @@
+{
+  "protocolSection": {
+    "identificationModule": {
+      "nctId": "NCT05797428",
+      "briefTitle": "The Effects of Logotherapy in Adolescents With Mood Disorders"
+    },
+    "statusModule": {
+      "overallStatus": "RECRUITING",
+      "lastUpdatePostDateStruct": {
+        "date": "2025-03-18"
+      }
+    },
+    "conditionsModule": {
+      "conditions": [
+        "Mood Disorder of Depressed Type"
+      ]
+    },
+    "eligibilityModule": {
+      "eligibilityCriteria": "Inclusion Criteria:\n\n* Patients with mood disorders (such as depression, bipolar disorder) diagnosed by a psychiatrist.\n* Patient Health Questionnaire-9 items (PHQ-9) score 5-19 points (indicating mild depression to moderate to severe depression)\n* Agree to participate in logotherapy\n* Able to participate in logotherapy\n\nExclusion Criteria:\n\n* Patients with severe emotional disorders who cannot participate in logotherapy.\n* Those who have severe psychopathological phenomena and cannot judge reality or those who are mentally deficient.\n* Those who have serious suicidal ideation or clear suicide plan are not suitable for interview",
+      "sex": "ALL",
+      "minimumAge": "15 Years",
+      "maximumAge": "24 Years",
+      "stdAges": [
+        "CHILD",
+        "ADULT"
+      ]
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "protocolSection": {
+    "identificationModule": {
+      "nctId": "NCT06859359",
+      "briefTitle": "Improving Maternal Cardiovascular Outcomes Through the Implementation of a Hypertensive Disorders of Pregnancy Bundle in Nigeria"
+    },
+    "statusModule": {
+      "overallStatus": "RECRUITING",
+      "lastUpdatePostDateStruct": {
+        "date": "2026-03-30"
+      }
+    },
+    "conditionsModule": {
+      "conditions": [
+        "Hypertensive Disorder of Pregnancy"
+      ]
+    },
+    "eligibilityModule": {
+      "eligibilityCriteria": "Inclusion Criteria:\n\n* Postpartum adults (\\>18 years)\n* postpartum emancipated minors (in accordance with the Nigerian guidelines for young persons' participation in research and reproductive health services)\n* with diagnosis of HDP prior to delivery delivered at one of the participating sites able to provide informed consent.\n\nExclusion Criteria:\n\n* unable to provide consent.",
+      "sex": "FEMALE",
+      "stdAges": [
+        "CHILD",
+        "ADULT",
+        "OLDER_ADULT"
+      ]
+    }
+  }
+}

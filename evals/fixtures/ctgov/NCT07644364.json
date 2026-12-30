@@ -1,0 +1,29 @@
+{
+  "protocolSection": {
+    "identificationModule": {
+      "nctId": "NCT07644364",
+      "briefTitle": "HJB647 Phase 1b Study in Japanese Healthy Participants With Elevated Blood Pressure and Patients With Hypertension"
+    },
+    "statusModule": {
+      "overallStatus": "RECRUITING",
+      "lastUpdatePostDateStruct": {
+        "date": "2026-07-22"
+      }
+    },
+    "conditionsModule": {
+      "conditions": [
+        "Elevated Blood Pressure",
+        "Hypertension"
+      ]
+    },
+    "eligibilityModule": {
+      "eligibilityCriteria": "Inclusion Criteria:\n\n* Japanese healthy participants with elevated blood pressure (Part 1) and patients with mild-to-moderate hypertension (Part 2)\n* Age: 18 to 55 years (Part 1) and 18 to 60 years (Part 2)\n* Body weight:\n\n  * Male: ≥ 50.0 kg\n  * Female: ≥ 45.0 kg\n* Body Mass Index (BMI): 18.0 to 30.0 kg/m²\n* Axillary body temperature: 35.0-37.5 °C\n* Heart rate: 50-90 bpm\n* Blood pressure criteria are as follows:\n\n  * Part 1: Healthy Participants with Elevated Blood Pressure Screening: Systolic Blood Pressure (SBP): 120 ≤ SBP ≤ 139 mmHg; Diastolic Blood Pressure (DBP): 60 ≤ DBP ≤ 94 mmHg Baseline (Day -1): SBP: 120 ≤ SBP ≤ 179 mmHg; DBP: 60 ≤ DBP ≤ 109 mmHg\n  * Part 2: Patients with Hypertension Screening and Baseline (Day -1): SBP: 140 ≤ SBP ≤ 179 mmHg; DBP: 60 ≤ DBP ≤ 109 mmHg\n\nExclusion Criteria:\n\n* Significant illness, including infectious diseases that have not resolved within 30 days prior to baseline\n* History or current diagnosis of ECG or cardiac abnormalities indicating significant risk of safety for participants such as:\n\n  * Concomitant clinically significant cardiac arrhythmias, e.g., sustained ventricular tachycardia, and clinically significant second- or third-degree AV block without a pacemaker.\n  * History of familial long QT syndrome or known family history of Torsades de Pointes\n  * Resting QT interval corrected by Fridericia's formula (QTcF) ≥ 450 msec (male) or ≥ 460 msec (female) at screening\n* At screening, hypokalemia or hypomagnesemia defined as potassium or magnesium values below the LLN on repeat measurement, or laboratory abnormalities indicating hypothyroidism, as determined at the discretion of the investigator\n* HbA1c ≥ 7.0% or LDL cholesterol ≥ 180 mg/dL or triglycerides ≥ 250 mg/dL\n* Use of any prescription drugs or herbal supplements within 4 weeks prior to initial dosing, and/or OTC medication or dietary supplements (vitamins included) within 2 weeks prior to initial dosing\n* Women of childbearing potential\n\nOther protocol-defined inclusion/exclusion criteria may apply",
+      "sex": "ALL",
+      "minimumAge": "18 Years",
+      "maximumAge": "60 Years",
+      "stdAges": [
+        "ADULT"
+      ]
+    }
+  }
+}

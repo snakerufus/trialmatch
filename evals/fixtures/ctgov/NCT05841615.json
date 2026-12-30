@@ -1,0 +1,30 @@
+{
+  "protocolSection": {
+    "identificationModule": {
+      "nctId": "NCT05841615",
+      "briefTitle": "Pulmonary Vein Isolation (PVI) Combined With Renal Denervation (RDN) in Atrial Fibrillation (AF) and Hypertension (HTN)"
+    },
+    "statusModule": {
+      "overallStatus": "RECRUITING",
+      "lastUpdatePostDateStruct": {
+        "date": "2024-03-13"
+      }
+    },
+    "conditionsModule": {
+      "conditions": [
+        "AF - Atrial Fibrillation",
+        "HTN-Hypertension"
+      ]
+    },
+    "eligibilityModule": {
+      "eligibilityCriteria": "Inclusion Criteria:\n\n* 18\\<age\\<75years\n* clinic blood pressure≥140/90mmHg or 24-hour ambulatory blood pressure monitoring average blood pressure ≥135/85mmHg\n* Ecg diagnosis of atrial fibrillation ;\n* who signed informed consent and were approved by the Ethics Committee of the First Affiliated Hospital of Xiamen University.\n\nExclusion Criteria:\n\n* pregnant women or lactating patients;\n* Patients who were unsuitable for ablation before surgery （unilateral or bilateral renal artery shape and structure were found： renal artery stenosis exceeding 50%, renal aneurysm, previous renal artery interventional surgery, renal artery malformation, renal artery diameter \\< 4mm or length of treatable segment \\< 20mm）\n* Patients who only have one kidney or have a history of kidney transplantation\n* Patients with a history of renal arterial intervention or renal denervation\n* identified secondary hypertension or Pseudo hypertension except for renal parenchymal hypertension;\n* malignant tumors or end-stage diseases;\n* Severe peripheral vascular disease, abdominal aortic aneurysm\n* whose left atrium is larger than 55mm\n* obvious bleeding tendency and blood system diseases;\n* Severe peripheral vascular disease, abdominal aortic aneurysm;\n* A history of the acute coronary syndrome within two weeks;\n* acute or severe systemic infection;\n* drug or alcohol dependence or refusal to sign informed consent.\n* Other conditions that are not suitable for PVI and RDN",
+      "sex": "ALL",
+      "minimumAge": "18 Years",
+      "maximumAge": "75 Years",
+      "stdAges": [
+        "ADULT",
+        "OLDER_ADULT"
+      ]
+    }
+  }
+}

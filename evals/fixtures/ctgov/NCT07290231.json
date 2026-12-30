@@ -1,0 +1,28 @@
+{
+  "protocolSection": {
+    "identificationModule": {
+      "nctId": "NCT07290231",
+      "briefTitle": "Effects of Core Strengthening Exercises With Diapgragmatic Breathing Versus Core Strengthening Exercises With Pilate Breathing in Diabetes Type II Patients"
+    },
+    "statusModule": {
+      "overallStatus": "RECRUITING",
+      "lastUpdatePostDateStruct": {
+        "date": "2025-12-18"
+      }
+    },
+    "conditionsModule": {
+      "conditions": [
+        "Diabetes Type II"
+      ]
+    },
+    "eligibilityModule": {
+      "eligibilityCriteria": "Inclusion Criteria:\n\n* Medically diagnosed patients with Type II diabetes confirmed by a medical specialist, general practitioner, or endocrinologist from FFH or private hospital settings in Rawalpindi and Islamabad.\n* Age between 30 and 55 years.\n* Both male and female patients.\n* Willingness to participate in the exercise program and ability to provide informed consent.\n* On a stable regimen of anti-diabetic medications for at least three months prior to the study.\n\nExclusion Criteria:\n\n* Patients with Type I diabetes, diabetes insipidus, or gestational diabetes.\n* Diagnosed chronic respiratory diseases such as COPD or asthma unrelated to diabetes.\n* History of any abdominal, orthopedic, or spinal surgery that could interfere with balance.\n* Uncontrolled cardiovascular conditions such as arrhythmias or recent myocardial infarction.\n* Morbid obesity (BMI \\> 40).\n* Pregnant women.",
+      "sex": "ALL",
+      "minimumAge": "30 Years",
+      "maximumAge": "55 Years",
+      "stdAges": [
+        "ADULT"
+      ]
+    }
+  }
+}

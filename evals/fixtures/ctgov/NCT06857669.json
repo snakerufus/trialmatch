@@ -1,0 +1,30 @@
+{
+  "protocolSection": {
+    "identificationModule": {
+      "nctId": "NCT06857669",
+      "briefTitle": "Clinical Explorative Optical Breast Investigations"
+    },
+    "statusModule": {
+      "overallStatus": "RECRUITING",
+      "lastUpdatePostDateStruct": {
+        "date": "2026-04-29"
+      }
+    },
+    "conditionsModule": {
+      "conditions": [
+        "Benign Breast Tumors",
+        "Malignant Breast Tumours",
+        "Healthy"
+      ]
+    },
+    "eligibilityModule": {
+      "eligibilityCriteria": "Inclusion Criteria:\n\n* solitary malignant or benign biopsy verified tumour \\> 1 cm\n* understands written and oral Swedish\n\nExclusion Criteria:\n\n* previous breast surgery\n* has received neoadjuvant chemotherapy\n* skin burns in on the chest",
+      "sex": "FEMALE",
+      "minimumAge": "18 Years",
+      "stdAges": [
+        "ADULT",
+        "OLDER_ADULT"
+      ]
+    }
+  }
+}
