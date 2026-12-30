@@ -2,6 +2,7 @@ packages:
   - apps/*
   - packages/*
   - services/*
+  - labs/*
 
 allowBuilds:
   # Optional native code of @testcontainers/postgresql: not needed.

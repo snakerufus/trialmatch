@@ -1,0 +1,9 @@
+{
+  "verifiedOn": "2026-12-30",
+  "currency": "USD",
+  "models": {
+    "anthropic:claude-haiku-5-5": { "inputPerMTok": 0.1, "outputPerMTok": 0.5 },
+    "openai:gpt-6-luna": { "inputPerMTok": 0.1, "outputPerMTok": 0.5 },
+    "ollama:gpt-oss:20b": { "inputPerMTok": 0, "outputPerMTok": 0 }
+  }
+}

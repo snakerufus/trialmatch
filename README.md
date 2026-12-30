@@ -24,7 +24,7 @@ You need Node 24 or later, pnpm 12 and Docker.
    cp .env.example .env
    ```
 
-   Fill in the five `POSTGRES_*` variables; the others have defaults and can stay empty. For example:
+   Fill in the five `POSTGRES_*` variables; the others can stay empty. For example:
 
    ```
    POSTGRES_HOST=localhost
@@ -35,6 +35,8 @@ You need Node 24 or later, pnpm 12 and Docker.
    ```
 
    Use another port if 5432 is taken, and avoid `$` in the password: Docker Compose expands it. Postgres reads the user, password and database name only when it first creates its volume.
+
+   `ANTHROPIC_API_KEY` and `OPENAI_API_KEY` are optional. The API does not use them: only the [first-contact lab](labs/first-contact/README.md) does, and its live calls cost money.
 
 3. Start Postgres and create the tables:
 
