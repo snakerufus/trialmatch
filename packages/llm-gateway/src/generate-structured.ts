@@ -1,43 +1,69 @@
 import { err, ok, type Result } from "@trialmatch/result";
 import { APICallError, type FinishReason, generateText, NoObjectGeneratedError, Output } from "ai";
-import type { z } from "zod";
+import { z } from "zod";
+import type { Failure } from "./core/failure.js";
+import type { Effort } from "./core/routes.js";
 import { addUsage, normaliseUsage, type Usage } from "./core/usage.js";
 import type { Model } from "./providers.js";
 
-// A long answer can take one minute on a local model.
-const TIMEOUT_MS = 3 * 60 * 1000;
-
 type Request<T> = { system: string; prompt: string; schema: z.ZodType<T> };
 
-type ProviderError = {
-  kind: "provider";
-  /** Absent when no HTTP answer arrived: a network error or a timeout. */
-  status?: number | undefined;
-  message: string;
-  usage?: Usage;
+type Options = {
+  effort: Effort;
+  /** One limit for the answer and its repair together. */
+  timeoutMs: number;
+  abortSignal?: AbortSignal | undefined;
 };
+
+type CallOptions = {
+  effort: Effort;
+  /** Aborts at the time limit or when the caller aborts. */
+  signal: AbortSignal;
+  callerSignal: AbortSignal | undefined;
+};
+
+/** The status is absent when no HTTP answer arrived. */
+type ProviderError = Omit<Failure, "kind"> & { kind: "provider"; usage?: Usage };
+type Interrupted = { kind: "timeout"; usage?: Usage } | { kind: "aborted"; usage?: Usage };
 type Refused = { kind: "refused"; usage: Usage };
 
 /** The usage counts the tokens of every call that was paid, also when the last one failed. */
 export type GenerationError =
   | ProviderError
+  | Interrupted
   | { kind: "invalid_output"; message: string; attempts: 2; usage: Usage }
   | Refused;
 
 type InvalidAnswer = { kind: "invalid_answer"; text: string; message: string; usage: Usage };
-type CallError = ProviderError | Refused | InvalidAnswer;
+type CallError = ProviderError | Interrupted | Refused | InvalidAnswer;
+
+const optionalText = z.string().optional().catch(undefined);
+
+/** Where the providers write the code of an error. */
+const ErrorData = z.object({
+  error: z.object({
+    code: optionalText,
+    details: z.object({ error_code: optionalText }).optional().catch(undefined),
+    type: optionalText,
+  }),
+});
 
 /** Asks for an object that follows the schema. Attempts 2 means that the first was repaired. */
 export async function generateStructured<T>(
   model: Model,
   request: Request<T>,
+  { effort, timeoutMs, abortSignal }: Options,
 ): Promise<Result<{ output: T; usage: Usage; attempts: 1 | 2 }, GenerationError>> {
-  const first = await callModel(model, request);
+  const timeout = AbortSignal.timeout(timeoutMs);
+  const signal = abortSignal ? AbortSignal.any([abortSignal, timeout]) : timeout;
+  const options = { effort, signal, callerSignal: abortSignal };
+
+  const first = await callModel(model, request, options);
   if (first.ok) return ok({ ...first.value, attempts: 1 });
   if (first.error.kind !== "invalid_answer") return err(first.error);
 
   const prompt = buildRepairPrompt(request.prompt, first.error);
-  const second = await callModel(model, { ...request, prompt });
+  const second = await callModel(model, { ...request, prompt }, options);
   if (second.ok) {
     const { output, usage } = second.value;
     return ok({ output, usage: addUsage(first.error.usage, usage), attempts: 2 });
@@ -48,6 +74,7 @@ export async function generateStructured<T>(
 async function callModel<T>(
   model: Model,
   { system, prompt, schema }: Request<T>,
+  { effort, signal, callerSignal }: CallOptions,
 ): Promise<Result<{ output: T; usage: Usage }, CallError>> {
   try {
     const result = await generateText({
@@ -56,7 +83,13 @@ async function callModel<T>(
       prompt,
       output: Output.object({ schema }),
       maxRetries: 0,
-      timeout: TIMEOUT_MS,
+      abortSignal: signal,
+      reasoning: effort,
+      providerOptions: {
+        // With reasoning alone the SDK also asks both providers for a summary of it.
+        openai: { reasoningSummary: null },
+        ...(effort !== "none" && { anthropic: { effort } }),
+      },
     });
     const usage = normaliseUsage(result.usage);
     const { finishReason, text } = result;
@@ -67,24 +100,55 @@ async function callModel<T>(
     }
     return ok({ output: result.output, usage });
   } catch (error) {
-    return err(toCallError(error));
+    return err(toCallError(error, callerSignal));
   }
 }
 
 /** The only place that reads the errors of the SDK. Throws again what is not a failed call. */
-function toCallError(error: unknown): CallError {
+function toCallError(error: unknown, callerSignal: AbortSignal | undefined): CallError {
+  // Before the class of the error: an abort can arrive as any value, or as an APICallError.
+  if (callerSignal?.aborted) return { kind: "aborted" };
   if (NoObjectGeneratedError.isInstance(error) && error.usage !== undefined) {
     const { text = "", cause, finishReason } = error;
     const message = cause instanceof Error ? cause.message : error.message;
     return toAnswerError(finishReason, { text, message, usage: normaliseUsage(error.usage) });
   }
-  if (APICallError.isInstance(error)) {
-    return { kind: "provider", status: error.statusCode, message: error.message };
-  }
-  if (error instanceof DOMException && error.name === "TimeoutError") {
-    return { kind: "provider", message: error.message };
-  }
+  if (APICallError.isInstance(error)) return toProviderError(error);
+  if (error instanceof DOMException && error.name === "TimeoutError") return { kind: "timeout" };
   throw error;
+}
+
+function toProviderError(error: APICallError): ProviderError {
+  const { message, statusCode, data, responseHeaders = {} } = error;
+  const code = readCode(data);
+  const retryAfterMs = readRetryAfterMs(responseHeaders);
+  return {
+    kind: "provider",
+    message,
+    ...(statusCode !== undefined && { status: statusCode }),
+    ...(code !== undefined && { code }),
+    ...(retryAfterMs !== undefined && { retryAfterMs }),
+    ...(responseHeaders["x-should-retry"] === "false" && { doNotRetry: true as const }),
+  };
+}
+
+function readCode(data: unknown): string | undefined {
+  const parsed = ErrorData.safeParse(data);
+  if (!parsed.success) return undefined;
+  const { code, details, type } = parsed.data.error;
+  return code ?? details?.error_code ?? type;
+}
+
+function readRetryAfterMs(headers: Record<string, string>): number | undefined {
+  const milliseconds = readNumber(headers["retry-after-ms"]);
+  if (milliseconds !== undefined) return milliseconds;
+  const seconds = readNumber(headers["retry-after"]);
+  return seconds === undefined ? undefined : seconds * 1000;
+}
+
+/** Undefined for anything that is not a plain number: retry-after can also be a date. */
+function readNumber(text: string | undefined): number | undefined {
+  return text !== undefined && /^\d+(\.\d+)?$/.test(text) ? Number(text) : undefined;
 }
 
 function toAnswerError(
@@ -98,6 +162,8 @@ function toAnswerError(
 function toRepairError(error: CallError, firstUsage: Usage): GenerationError {
   switch (error.kind) {
     case "provider":
+    case "timeout":
+    case "aborted":
       return { ...error, usage: firstUsage };
     case "refused":
       return { kind: "refused", usage: addUsage(firstUsage, error.usage) };
