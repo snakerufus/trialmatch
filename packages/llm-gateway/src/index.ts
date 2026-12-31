@@ -1,4 +1,12 @@
 export type { ModelRef } from "./core/model-ref.js";
-export type { Usage } from "./core/usage.js";
-export { generateStructured, type GenerationError } from "./generate-structured.js";
-export { createModels, type Model } from "./providers.js";
+export { DEFAULT_POLICY } from "./core/policy.js";
+export type { RouteEntry, Routes } from "./core/routes.js";
+export {
+  type Attempt,
+  createGateway,
+  type GatewayError,
+  type GatewayRequest,
+  type GatewayResponse,
+  type Generate,
+} from "./gateway.js";
+export { createModels } from "./providers.js";
